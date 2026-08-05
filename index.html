@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Smart Hotel Reservation and Billing Management System
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>
+                Smart Hotel Reservation and Billing
+                Management System
+            </h1>
+
+            <p>
+                Manage hotel reservations, billing,
+                payments, and guest records.
+            </p>
+        </header>
+
+        <main>
+
+            <section class="card" id="dashboardSection">
+                <h2>Dashboard</h2>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-box">
+            <h3>Total Reservations</h3>
+            <p id="dashboardTotalReservations">0</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h3>Confirmed Reservations</h3>
+            <p id="dashboardConfirmedReservations">0</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h3>Pending Reservations</h3>
+            <p id="dashboardPendingReservations">0</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h3>Checked-In Guests</h3>
+            <p id="dashboardCheckedIn">0</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h3>Checked-Out Guests</h3>
+            <p id="dashboardCheckedOut">0</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h3>Total Expected Revenue</h3>
+            <p id="dashboardExpectedRevenue">₱0.00</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h3>Total Amount Paid</h3>
+            <p id="dashboardAmountPaid">₱0.00</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h3>Outstanding Balance</h3>
+            <p id="dashboardBalance">₱0.00</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h3>Most Reserved Room Type</h3>
+            <p id="dashboardMostReservedRoom">None</p>
+        </div>
+
+    </div>
+
+</section>
+
+            <section class="card" id="reservationSection">
+                <h2>Room Reservation Form</h2>
+
+    <form id="reservationForm" novalidate>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="reservationId">
+                    Reservation ID
+                </label>
+
+                <input
+                    type="text"
+                    id="reservationId"
+                    placeholder="Example: RES-001"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="guestName">
+                    Guest Name
+                </label>
+
+                <input
+                    type="text"
+                    id="guestName"
+                    placeholder="Enter guest name"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="contactNumber">
+                    Contact Number
+                </label>
+
+                <input
+                    type="text"
+                    id="contactNumber"
+                    placeholder="Example: 09171234567"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter email address"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="roomType">
+                    Room Type
+                </label>
+
+                <select id="roomType">
+
+                    <option value="">
+                        Select room type
+                    </option>
+
+                    <option value="Standard">
+                        Standard Room - ₱1,500/night - Maximum 2 guests
+                    </option>
+
+                    <option value="Deluxe">
+                        Deluxe Room - ₱2,500/night - Maximum 3 guests
+                    </option>
+
+                    <option value="Family">
+                        Family Room - ₱3,500/night - Maximum 5 guests
+                    </option>
+
+                    <option value="Suite">
+                        Suite Room - ₱5,000/night - Maximum 6 guests
+                    </option>
+
+                </select>
+
+                <small
+                    id="roomInformation"
+                    class="room-information"
+                >
+                    Select a room to view its rate and capacity.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="checkInDate">
+                    Check-In Date
+                </label>
+
+                <input
+                    type="date"
+                    id="checkInDate"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="checkOutDate">
+                    Check-Out Date
+                </label>
+
+                <input
+                    type="date"
+                    id="checkOutDate"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="numberOfGuests">
+                    Number of Guests
+                </label>
+
+                <input
+                    type="number"
+                    id="numberOfGuests"
+                    placeholder="Enter number of guests"
+                    min="1"
+                    step="1"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="discountType">
+                    Discount Type
+                </label>
+
+                <select id="discountType">
+
+                    <option value="None">
+                        None
+                    </option>
+
+                    <option value="Senior Citizen">
+                        Senior Citizen
+                    </option>
+
+                    <option value="Person with Disability">
+                        Person with Disability
+                    </option>
+
+                    <option value="Corporate Client">
+                        Corporate Client
+                    </option>
+
+                    <option value="Promotional Discount">
+                        Promotional Discount
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="amountPaid">
+                    Amount Paid
+                </label>
+
+                <input
+                    type="number"
+                    id="amountPaid"
+                    placeholder="Enter initial payment"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="reservationStatus">
+                    Reservation Status
+                </label>
+
+                <select id="reservationStatus">
+
+                    <option value="">
+                        Select reservation status
+                    </option>
+
+                    <option value="Reserved">
+                        Reserved
+                    </option>
+
+                    <option value="Checked In">
+                        Checked In
+                    </option>
+
+                    <option value="Checked Out">
+                        Checked Out
+                    </option>
+
+                    <option value="Cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+            </div>
+
+        </div>
+
+        <fieldset class="services-section">
+
+            <legend>Additional Services</legend>
+
+            <div class="services-grid">
+
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        name="services"
+                        value="Breakfast Package"
+                    >
+
+                    <span>
+                        Breakfast Package
+                        <small>
+                            ₱350 per guest per night
+                        </small>
+                    </span>
+                </label>
+
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        name="services"
+                        value="Airport Transfer"
+                    >
+
+                    <span>
+                        Airport Transfer
+                        <small>₱1,500</small>
+                    </span>
+                </label>
+
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        name="services"
+                        value="Extra Bed"
+                    >
+
+                    <span>
+                        Extra Bed
+                        <small>₱800 per night</small>
+                    </span>
+                </label>
+
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        name="services"
+                        value="Laundry Service"
+                    >
+
+                    <span>
+                        Laundry Service
+                        <small>₱500</small>
+                    </span>
+                </label>
+
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        name="services"
+                        value="Tour Package"
+                    >
+
+                    <span>
+                        Tour Package
+                        <small>₱2,500</small>
+                    </span>
+                </label>
+
+            </div>
+
+        </fieldset>
+
+        <div class="button-group">
+
+            <button
+                type="submit"
+                id="saveButton"
+                class="primary-button"
+            >
+                Add Reservation
+            </button>
+
+            <button
+                type="button"
+                id="clearFormButton"
+                class="secondary-button"
+            >
+                Clear Form
+            </button>
+
+        </div>
+
+    </form>
+
+    <div
+        id="message"
+        class="message"
+    ></div>
+
+</section>
+
+            <section class="card" id="recordsSection">
+
+    <h2>Reservation Records</h2>
+
+    <div class="table-container">
+
+        <table class="reservation-table">
+
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>ID</th>
+                    <th>Guest</th>
+                    <th>Room</th>
+                    <th>Check-In</th>
+                    <th>Check-Out</th>
+                    <th>Nights</th>
+                    <th>Guests</th>
+                    <th>Services</th>
+                    <th>Total Bill</th>
+                    <th>Paid</th>
+                    <th>Balance</th>
+                    <th>Payment</th>
+                    <th>Reservation Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="reservationTableBody"></tbody>
+
+        </table>
+
+        <div
+            id="emptyMessage"
+            class="empty-message"
+        >
+            No reservation records are available.
+        </div>
+
+    </div>
+
+</section>
+
+            <section class="card" id="billingSection">
+
+    <h2>Billing Preview</h2>
+
+    <div class="table-container">
+
+        <table class="billing-table">
+
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Selected Services</td>
+                    <td id="billingServices">None</td>
+                </tr>
+
+                <tr>
+                    <td>Rate per Night</td>
+                    <td id="billingRoomRate">₱0.00</td>
+                </tr>
+
+                <tr>
+                    <td>Number of Nights</td>
+                    <td id="billingNights">0</td>
+                </tr>
+
+                <tr>
+                    <td>Room Charge</td>
+                    <td id="billingRoomCharge">₱0.00</td>
+                </tr>
+
+                <tr>
+                    <td>Service Charges</td>
+                    <td id="billingServiceCharges">₱0.00</td>
+                </tr>
+
+                <tr>
+                    <td>Discount Rate</td>
+                    <td id="billingDiscountRate">0%</td>
+                </tr>
+
+                <tr>
+                    <td>Discount Amount</td>
+                    <td id="billingDiscountAmount">₱0.00</td>
+                </tr>
+
+                <tr>
+                    <td>Discounted Room Charge</td>
+                    <td id="billingDiscountedRoomCharge">₱0.00</td>
+                </tr>
+
+                <tr>
+                    <td>Subtotal</td>
+                    <td id="billingSubtotal">₱0.00</td>
+                </tr>
+
+                <tr>
+                    <td>Tax Amount</td>
+                    <td id="billingTaxAmount">₱0.00</td>
+                </tr>
+
+                <tr class="total-row">
+                    <td>Total Bill</td>
+                    <td id="billingTotalBill">₱0.00</td>
+                </tr>
+
+                <tr>
+                    <td>Amount Paid</td>
+                    <td id="billingAmountPaid">₱0.00</td>
+                </tr>
+
+                <tr>
+                    <td>Outstanding Balance</td>
+                    <td id="billingBalance">₱0.00</td>
+                </tr>
+
+                <tr>
+                    <td>Payment Status</td>
+                    <td id="billingPaymentStatus">Unpaid</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div
+        id="paymentPanel"
+        class="payment-panel"
+    >
+
+        <h3>Additional Payment</h3>
+
+        <p id="paymentReservationInfo">
+            No reservation selected.
+        </p>
+
+        <div class="payment-grid">
+
+            <div class="payment-detail">
+                <span>Current Amount Paid</span>
+
+                <strong id="paymentCurrentPaid">
+                    ₱0.00
+                </strong>
+            </div>
+
+            <div class="payment-detail">
+                <span>Current Balance</span>
+
+                <strong id="paymentCurrentBalance">
+                    ₱0.00
+                </strong>
+            </div>
+
+            <div class="form-group">
+                <label for="additionalPayment">
+                    Additional Payment Amount
+                </label>
+
+                <input
+                    type="number"
+                    id="additionalPayment"
+                    placeholder="Enter payment amount"
+                    min="0.01"
+                    step="0.01"
+                >
+            </div>
+
+        </div>
+
+        <div class="button-group">
+
+            <button
+                type="button"
+                id="processPaymentButton"
+                class="success-button"
+            >
+                Process Payment
+            </button>
+
+            <button
+                type="button"
+                id="cancelPaymentButton"
+                class="secondary-button"
+            >
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+            <section class="card" id="searchSection">
+
+    <h2>Search, Filter, and Sorting</h2>
+
+    <div class="search-filter-grid">
+
+        <div class="form-group search-field">
+            <label for="searchInput">
+                Search Reservation
+            </label>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search ID, guest, contact, or email"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="roomFilter">
+                Room Type
+            </label>
+
+            <select id="roomFilter">
+                <option value="">All Rooms</option>
+                <option value="Standard">Standard</option>
+                <option value="Deluxe">Deluxe</option>
+                <option value="Family">Family</option>
+                <option value="Suite">Suite</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="paymentFilter">
+                Payment Status
+            </label>
+
+            <select id="paymentFilter">
+                <option value="">All Payments</option>
+                <option value="Unpaid">Unpaid</option>
+                <option value="Partially Paid">
+                    Partially Paid
+                </option>
+                <option value="Fully Paid">
+                    Fully Paid
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="statusFilter">
+                Reservation Status
+            </label>
+
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="Reserved">Reserved</option>
+                <option value="Checked In">
+                    Checked In
+                </option>
+                <option value="Checked Out">
+                    Checked Out
+                </option>
+                <option value="Cancelled">
+                    Cancelled
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="sortOption">
+                Sort Records
+            </label>
+
+            <select id="sortOption">
+                <option value="">Default Order</option>
+                <option value="guest-az">
+                    Guest Name A–Z
+                </option>
+                <option value="guest-za">
+                    Guest Name Z–A
+                </option>
+                <option value="checkin-earliest">
+                    Check-In Date Earliest
+                </option>
+                <option value="checkin-latest">
+                    Check-In Date Latest
+                </option>
+                <option value="bill-lowest">
+                    Total Bill Lowest
+                </option>
+                <option value="bill-highest">
+                    Total Bill Highest
+                </option>
+                <option value="balance-lowest">
+                    Balance Lowest
+                </option>
+                <option value="balance-highest">
+                    Balance Highest
+                </option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="filter-footer">
+
+        <p>
+            Displayed Records:
+            <strong id="displayedRecordCount">0</strong>
+        </p>
+
+        <button
+            type="button"
+            id="resetFiltersButton"
+            class="secondary-button"
+        >
+            Reset Search and Filters
+        </button>
+
+    </div>
+
+</section>
+
+            <section class="card" id="summarySection">
+
+    <h2>Reservation Summary</h2>
+
+    <div class="summary-grid">
+
+        <div class="summary-box">
+            <h3>Total Reservations</h3>
+            <p id="summaryTotalReservations">0</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Total Reserved Nights</h3>
+            <p id="summaryReservedNights">0</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Total Guests</h3>
+            <p id="summaryTotalGuests">0</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Total Room Revenue</h3>
+            <p id="summaryRoomRevenue">₱0.00</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Total Service Revenue</h3>
+            <p id="summaryServiceRevenue">₱0.00</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Total Discounts</h3>
+            <p id="summaryDiscounts">₱0.00</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Total Taxes</h3>
+            <p id="summaryTaxes">₱0.00</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Total Expected Revenue</h3>
+            <p id="summaryExpectedRevenue">₱0.00</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Total Amount Paid</h3>
+            <p id="summaryAmountPaid">₱0.00</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Outstanding Balance</h3>
+            <p id="summaryOutstandingBalance">₱0.00</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Reserved Records</h3>
+            <p id="summaryReservedRecords">0</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Checked-In Records</h3>
+            <p id="summaryCheckedIn">0</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Checked-Out Records</h3>
+            <p id="summaryCheckedOut">0</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Cancelled Records</h3>
+            <p id="summaryCancelled">0</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Highest-Cost Reservation</h3>
+            <p id="summaryHighestCost">₱0.00</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Guest with Highest Bill</h3>
+            <p id="summaryHighestGuest">None</p>
+        </div>
+
+    </div>
+
+</section>
+
+            <section class="card" id="objectSection">
+                <h2>Object and JSON Demonstration</h2>
+
+                <pre id="objectOutput">No reservation is currently selected.</pre>
+            </section>
+
+            <section class="card" id="dataSection">
+
+    <h2>Data Management</h2>
+
+    <p>
+        Reservation records are automatically saved
+        in the browser's local storage.
+    </p>
+
+    <div class="button-group">
+
+        <button
+            type="button"
+            id="exportJsonButton"
+            class="success-button"
+        >
+            Export as JSON
+        </button>
+
+        <button
+            type="button"
+            id="copyJsonButton"
+            class="info-button"
+        >
+            Copy JSON Output
+        </button>
+
+        <button
+            type="button"
+            id="clearAllButton"
+            class="danger-button"
+        >
+            Clear All Reservations
+        </button>
+
+    </div>
+
+</section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
